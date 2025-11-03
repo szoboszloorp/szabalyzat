@@ -1,0 +1,78 @@
+:root {
+  --bg1: #a855f7;
+  --bg2: #f97316;
+  --bg3: #7e22ce;
+  --bg4: #fb923c;
+  --glass: rgba(255, 255, 255, 0.05);
+  --radius: 16px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.25);
+  font-family: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+  background-size: 400% 400%;
+  animation: gradientFlow 25s ease infinite;
+  background-attachment: fixed;
+  color: #e6eef8;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px;
+}
+
+h1, h2 {
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+ul {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+ul li {
+  margin-bottom: 8px;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.logo img {
+  width: 200px;
+  height: auto;
+  border-radius: 20px;
+  background: transparent;
+  object-fit: contain;
+}
+.logo img {
+  width: 280px;  /* vagy 300px, ha még nagyobbat szeretnél */
+  height: auto;
+  border-radius: 20px;
+  object-fit: contain;
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+

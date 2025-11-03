@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel — Szabályzat szerkesztése</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0f1724;
+  color: white;
+  max-width: 800px;
+  margin: 50px auto;
+}
+textarea {
+  width: 100%;
+  height: 400px;
+  border-radius: 10px;
+  padding: 10px;
+  background: #1e293b;
+  color: white;
+  border: none;
+  resize: vertical;
+}
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  background: #7c3aed;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover {
+  background: #5b21b6;
+}
+</style>
+</head>
+<body>
+
+<h1>🛠 Admin Panel — Szabályzat szerkesztése</h1>
+<textarea id="rulesText"></textarea>
+<br>
+<button id="saveBtn">💾 Mentés a GitHubra</button>
+
+<script>
+const repoOwner = "<felhasznalo>"; // <-- ide a GitHub felhasználóneved
+const repoName = "<repo>"; // <-- ide a repo neve
+const filePath = "rules.txt";
+const token = "<GITHUB_TOKEN>"; // <-- ide kerül majd a GitHub tokened (privát!)
+
+async function loadRules() {
+  const res = await fetch(`https://raw.githubusercontent.com/${repoOwner}/${repoName}/main/${filePath}`);
+  const text = await res.text();
+  document.getElementById("rulesText").value = text;
+}
+loadRules();
+
+document.getElementById("saveBtn").addEventListener("click", async () => {
+  const content = document.getElementById("rulesText").value;
+  const message = "Update rules via admin panel";
+  const encoded = btoa(unescape(encodeURIComponent(content)));
+
+  const getSha = await fetch(`https://api.github.com/repos/${repoOwner}/${repoName}/contents/${filePath}`);
+  const fileData = await getSha.json();
+
+  const update = await fetch(`https://api.github.com/repos/${repoOwner}/${repoName}/contents/${filePath}`, {
+    method: "PUT",
+    headers: {
+      "Authorization": `token ${token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: message,
+      content: encoded,
+      sha: fileData.sha
+    })
+  });
+
+  if (update.ok) {
+    alert("✅ Szabályzat sikeresen frissítve a GitHubon!");
+  } else {
+    alert("❌ Hiba történt a mentéskor!");
+  }
+});
+</script>
+</body>
+</html>
